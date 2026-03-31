@@ -55,6 +55,8 @@ void OnProcess(Caller *instance, double _delta) {
 
 	// 2. Capture Input
 	Input *input = Input::get_singleton();
+	
+	velocity.x = 0;
 
 	if (input->is_action_just_pressed("ui_up")) {
 		velocity.y = -flap_force;

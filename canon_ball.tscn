@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://c7x0kgijs2m38"]
+
+[ext_resource type="Texture2D" uid="uid://dhkt440viacxm" path="res://canon.png" id="1_1ujo8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dd2wl"]
+radius = 11.0
+
+[node name="CanonBall" type="AnimatableBody2D" unique_id=327426362]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1677647239]
+texture = ExtResource("1_1ujo8")
+region_enabled = true
+region_rect = Rect2(464, 224, 32, 24)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=721738639]
+shape = SubResource("CircleShape2D_dd2wl")
