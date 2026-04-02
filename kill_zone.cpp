@@ -8,6 +8,8 @@
 #include <Godot/variant/variant.hpp>
 #include <Godot/variant/utility_functions.hpp>
 #include <Godot/classes/timer.hpp>
+#include <Godot/classes/engine.hpp>
+#include <Godot/classes/scene_tree.hpp>
 #include <iostream>
 
 // Namespaces
@@ -52,6 +54,9 @@ void OnBodyEntered(Node2D *body)
 	if (body->get_name() == String("Player"))
 	{
 		UtilityFunctions::print("You died");
+
+		Engine::get_singleton()->set_time_scale(0.5);
+
 		if (my_timer)
 		{
 			my_timer->start();
@@ -61,6 +66,8 @@ void OnBodyEntered(Node2D *body)
 
 void OnTimerTimeout()
 {
+	Engine::get_singleton()->set_time_scale(1.0);
+
 	if (self)
 	{
 		SceneTree *tree = self->get_tree();
